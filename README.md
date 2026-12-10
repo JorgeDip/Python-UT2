@@ -105,12 +105,13 @@ UT2/
 │   │   ├── ejercicio05_validar_precios.py
 │   │   ├── ejercicio06_buscar_equipo.py
 │   │   └── ejercicio07_menu_inventario.py
-│   └── bloque05/
-│       ├── ejercicio01_usuarios_activos.py
-│       ├── ejercicio02_anadir_usuario.py
-│       ├── ejercicio03_csv_a_json.py
-│       ├── ejercicio04_api_usuarios.py
-│       └── ejercicio05_menu_usuarios.py
+│   ├── bloque05/
+│   │   ├── ejercicio01_usuarios_activos.py
+│   │   ├── ejercicio02_anadir_usuario.py
+│   │   ├── ejercicio03_csv_a_json.py
+│   │   ├── ejercicio04_api_usuarios.py
+│   │   └── ejercicio05_menu_usuarios.py
+│   └── bloque06_07.py             # Prácticas de pandas y Excel
 ├── test/
 │   ├── bloque00/
 │   │   └── ejercicio01_test.py
@@ -170,11 +171,14 @@ python ejercicios/bloque05/ejercicio02_anadir_usuario.py
 python ejercicios/bloque05/ejercicio03_csv_a_json.py
 python ejercicios/bloque05/ejercicio04_api_usuarios.py
 python ejercicios/bloque05/ejercicio05_menu_usuarios.py
+python ejercicios/bloque06_07.py
 ```
 
 Las carpetas `bloque00/`, `bloque02/`, `bloque03/`, `bloque04/` y `bloque05/`
-agrupan ejercicios y tests según el bloque. La numeración del nombre del
-ejercicio indica su orden dentro de ese bloque. Los ejercicios que usan archivos
+agrupan ejercicios y tests según el bloque. El ejercicio de los bloques 6 y 7
+se concentra en `ejercicios/bloque06_07.py` para reducir archivos. La
+numeración del nombre del ejercicio indica su orden dentro de ese bloque. Los
+ejercicios que usan archivos
 del proyecto calculan la ruta raíz con `pathlib.Path`; los ejercicios de los
 bloques 03, 04 y 05 pueden ejecutarse desde cualquier directorio.
 
@@ -244,6 +248,12 @@ Get-ChildItem .\test -Recurse -Filter "*_test.py" | ForEach-Object {
   copia local.
 - `ejercicio05_menu_usuarios.py` permite consultar, añadir y desactivar
   usuarios, e importarlos desde JSONPlaceholder sin repetir correos.
+- `bloque06_07.py` resuelve en un único programa las prácticas de pandas y
+  Excel: analiza el inventario CSV, exporta equipos con IVA y usuarios activos,
+  compara el rendimiento de un bucle y pandas con 100 000 filas, y genera un
+  informe Excel con resumen, incidencias, formato y una fórmula de totales.
+  Guarda los resultados en `resultados/` y utiliza el inventario ya disponible
+  en `equipos.xlsx`.
 
 ## Datos de ejemplo
 

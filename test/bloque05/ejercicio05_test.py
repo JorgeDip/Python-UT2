@@ -60,6 +60,17 @@ assert usuarios[2]["correo"] == "api@example.test"
 assert usuarios[2]["departamento"] == "Sistemas"
 
 with tempfile.TemporaryDirectory() as carpeta_temporal:
+    ruta_respaldo = Path(carpeta_temporal) / "usuarios_remotos.json"
+    with (
+        patch.object(modulo, "RUTA_REMOTOS", ruta_respaldo),
+        patch.object(modulo.requests, "get", return_value=RespuestaSimulada()),
+    ):
+        assert modulo.importar_api([])
+    assert json.loads(ruta_respaldo.read_text(encoding="utf-8")) == (
+        RespuestaSimulada().json()
+    )
+
+with tempfile.TemporaryDirectory() as carpeta_temporal:
     ruta_usuarios = Path(carpeta_temporal) / "usuarios.json"
     modulo.guardar_usuarios(ruta_usuarios, usuarios)
     usuarios_guardados = modulo.cargar_usuarios(ruta_usuarios)

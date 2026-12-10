@@ -110,10 +110,12 @@ def desactivar_usuario(usuarios: list[dict[str, object]]) -> bool:
 
 def importar_api(usuarios: list[dict[str, object]]) -> bool:
     """Importa usuarios de la API sin repetir los correos existentes."""
+    respuesta_api = True
     try:
         respuesta = requests.get(URL_API, timeout=5)
         respuesta.raise_for_status()
     except requests.RequestException as error:
+        respuesta_api = False
         print(f"No se pudo contactar con la API ({error}). Se usarán datos locales.")
         try:
             with open(RUTA_REMOTOS, encoding="utf-8") as archivo:
@@ -134,6 +136,14 @@ def importar_api(usuarios: list[dict[str, object]]) -> bool:
     if not isinstance(datos, list):
         print("Los datos importados no tienen un formato válido.")
         return False
+
+    if respuesta_api:
+        try:
+            RUTA_REMOTOS.parent.mkdir(parents=True, exist_ok=True)
+            with open(RUTA_REMOTOS, "w", encoding="utf-8") as archivo:
+                json.dump(datos, archivo, indent=4, ensure_ascii=False)
+        except OSError as error:
+            print(f"No se pudo guardar la copia local de la API: {error}")
 
     correos = {
         str(usuario.get("correo", "")).casefold()

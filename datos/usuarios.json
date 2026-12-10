@@ -23,6 +23,78 @@
             "departamento": "Dirección",
             "correo": "oscar@example.com",
             "activo": false
+        },
+        {
+            "nombre": "Usuario duplicado",
+            "departamento": "Ventas",
+            "correo": "NUEVO@example.test",
+            "activo": true
+        },
+        {
+            "nombre": "Usuario API",
+            "departamento": "Sistemas",
+            "correo": "api@example.test",
+            "activo": true
+        },
+        {
+            "nombre": "Leanne Graham",
+            "departamento": "Romaguera-Crona",
+            "correo": "Sincere@april.biz",
+            "activo": true
+        },
+        {
+            "nombre": "Ervin Howell",
+            "departamento": "Deckow-Crist",
+            "correo": "Shanna@melissa.tv",
+            "activo": true
+        },
+        {
+            "nombre": "Clementine Bauch",
+            "departamento": "Romaguera-Jacobson",
+            "correo": "Nathan@yesenia.net",
+            "activo": true
+        },
+        {
+            "nombre": "Patricia Lebsack",
+            "departamento": "Robel-Corkery",
+            "correo": "Julianne.OConner@kory.org",
+            "activo": true
+        },
+        {
+            "nombre": "Chelsey Dietrich",
+            "departamento": "Keebler LLC",
+            "correo": "Lucio_Hettinger@annie.ca",
+            "activo": true
+        },
+        {
+            "nombre": "Mrs. Dennis Schulist",
+            "departamento": "Considine-Lockman",
+            "correo": "Karley_Dach@jasper.info",
+            "activo": true
+        },
+        {
+            "nombre": "Kurtis Weissnat",
+            "departamento": "Johns Group",
+            "correo": "Telly.Hoeger@billy.biz",
+            "activo": true
+        },
+        {
+            "nombre": "Nicholas Runolfsdottir V",
+            "departamento": "Abernathy Group",
+            "correo": "Sherwood@rosamond.me",
+            "activo": true
+        },
+        {
+            "nombre": "Glenna Reichert",
+            "departamento": "Yost and Sons",
+            "correo": "Chaim_McDermott@dana.io",
+            "activo": true
+        },
+        {
+            "nombre": "Clementina DuBuque",
+            "departamento": "Hoeger LLC",
+            "correo": "Rey.Padberg@karina.biz",
+            "activo": true
         }
     ]
 }
