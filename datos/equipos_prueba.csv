@@ -1,0 +1,4 @@
+codigo,dispositivo,marca,modelo,ram,precio,departamento,estado
+PR01,Sobremesa,MarcaFicticia,ModeloValido,8,450,Pruebas,Disponible
+PR02,Portátil,MarcaFicticia,ModeloSinPrecio,16,,Pruebas,Disponible
+PR03,Portátil,MarcaFicticia,ModeloTextoPrecio,16,desconocido,Pruebas,En uso
