@@ -15,27 +15,41 @@ CAMPOS = [
     "estado",
 ]
 
-total = 0.0
-archivo_leido = False
 
-# Sumamos el precio de cada fila válida del inventario.
-try:
-    with open(RUTA_CSV, encoding="utf-8", newline="") as archivo:
-        lector = csv.DictReader(archivo)
+def calcular_total_inventario(ruta: Path) -> float | None:
+    """Suma los precios válidos e informa de las filas que no puede sumar."""
+    total = 0.0
+    archivo_leido = False
 
-        if lector.fieldnames != CAMPOS:
-            print("La línea 1 (cabecera) no contiene las columnas esperadas.")
-        else:
+    try:
+        with open(ruta, encoding="utf-8", newline="") as archivo:
+            lector = csv.DictReader(archivo)
+
+            if lector.fieldnames != CAMPOS:
+                print("La línea 1 (cabecera) no contiene las columnas esperadas.")
+                return None
+
             archivo_leido = True
             for numero_linea, equipo in enumerate(lector, start=2):
                 try:
                     total += float(equipo["precio"])
                 except (KeyError, TypeError, ValueError) as error:
                     print(f"Fila {numero_linea} omitida: precio no válido ({error}).")
-except FileNotFoundError:
-    print(f"No se encontró el archivo: {RUTA_CSV}")
-except csv.Error as error:
-    print(f"No se pudo leer el CSV: {error}")
+    except FileNotFoundError:
+        print(f"No se encontró el archivo: {ruta}")
+        return None
+    except csv.Error as error:
+        print(f"No se pudo leer el CSV: {error}")
 
-if archivo_leido:
-    print(f"Valor total de las filas válidas del inventario: {total:.2f} €")
+    return total if archivo_leido else None
+
+
+def main() -> None:
+    """Calcula y muestra el valor total del inventario."""
+    total = calcular_total_inventario(RUTA_CSV)
+    if total is not None:
+        print(f"Valor total de las filas válidas del inventario: {total:.2f} €")
+
+
+if __name__ == "__main__":
+    main()

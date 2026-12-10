@@ -1,0 +1,28 @@
+{
+    "usuarios": [
+        {
+            "nombre": "Lucía Fernández",
+            "departamento": "Administración",
+            "correo": "lucia@example.com",
+            "activo": true
+        },
+        {
+            "nombre": "Álvaro Martín",
+            "departamento": "Sistemas",
+            "correo": "alvaro@example.com",
+            "activo": false
+        },
+        {
+            "nombre": "Inés García",
+            "departamento": "Ventas",
+            "correo": "ines@example.com",
+            "activo": true
+        },
+        {
+            "nombre": "Óscar Núñez",
+            "departamento": "Dirección",
+            "correo": "oscar@example.com",
+            "activo": false
+        }
+    ]
+}

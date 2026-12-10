@@ -7,6 +7,7 @@ import requests
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 URL_API = "https://jsonplaceholder.typicode.com/users"
 RUTA_USUARIOS = BASE_DIR / "datos" / "usuarios.json"
+RUTA_REMOTOS = BASE_DIR / "datos" / "usuarios_remotos.json"
 
 
 def cargar_usuarios(ruta: Path) -> list[dict[str, object]] | None:
@@ -113,17 +114,25 @@ def importar_api(usuarios: list[dict[str, object]]) -> bool:
         respuesta = requests.get(URL_API, timeout=5)
         respuesta.raise_for_status()
     except requests.RequestException as error:
-        print(f"No se pudo importar desde la API: {error}")
-        return False
-
-    try:
-        datos = respuesta.json()
-    except ValueError as error:
-        print(f"La respuesta de la API no es JSON válido: {error}")
-        return False
+        print(f"No se pudo contactar con la API ({error}). Se usarán datos locales.")
+        try:
+            with open(RUTA_REMOTOS, encoding="utf-8") as archivo:
+                datos = json.load(archivo)
+        except FileNotFoundError as error:
+            print(f"No se encontró el archivo de respaldo: {error.filename}")
+            return False
+        except json.JSONDecodeError as error:
+            print(f"El archivo de respaldo contiene JSON no válido: {error}")
+            return False
+    else:
+        try:
+            datos = respuesta.json()
+        except ValueError as error:
+            print(f"La respuesta de la API no es JSON válido: {error}")
+            return False
 
     if not isinstance(datos, list):
-        print("La API devolvió un formato de datos no válido.")
+        print("Los datos importados no tienen un formato válido.")
         return False
 
     correos = {

@@ -212,22 +212,26 @@ Get-ChildItem .\test -Recurse -Filter "*_test.py" | ForEach-Object {
   `resultados/json/` y `resultados/txt/`, y copia a cada carpeta los archivos
   de la extensión correspondiente, sin definir funciones. Si ya existe un
   archivo con el mismo nombre, muestra un aviso y `shutil.copy()` lo sobrescribe.
-- `ejercicio01_equipos_disponibles.py` lee el inventario con `csv.DictReader`
-  y muestra los equipos cuyo estado es `Disponible`.
-- `ejercicio02_equipos_mas_de_500.py` convierte los precios a `float` y
-  muestra los equipos cuyo precio supera los 500 €.
-- `ejercicio03_total_inventario.py` calcula el valor total usando las filas
-  con precio válido e informa de las filas que no puede sumar.
-- `ejercicio04_anadir_equipo.py` solicita los datos de un equipo, comprueba
-  que el código no esté repetido y lo añade con `csv.DictWriter` en modo `a`.
-- `ejercicio05_validar_precios.py` prueba la lectura de precios válidos,
-  vacíos y escritos como texto en `datos/equipos_prueba.csv`. Este ejercicio
-  sigue el estilo lineal solicitado, sin funciones ni anotaciones de tipos.
-- `ejercicio06_buscar_equipo.py` busca un código solicitado y muestra todos
-  los datos del equipo si existe.
-- `ejercicio07_menu_inventario.py` permite listar, buscar, añadir y dar de
-  baja equipos. Al añadir conserva las filas; al dar de baja cambia el estado
-  a `Baja` y reescribe el inventario para guardar el cambio.
+- `ejercicio01_equipos_disponibles.py` utiliza funciones para leer el
+  inventario con `csv.DictReader` y mostrar los equipos cuyo estado es
+  `Disponible`.
+- `ejercicio02_equipos_mas_de_500.py` utiliza funciones para convertir los
+  precios a `float` y mostrar los equipos cuyo precio supera los 500 €.
+- `ejercicio03_total_inventario.py` utiliza funciones para calcular el valor
+  total usando las filas con precio válido e informar de las que no puede
+  sumar.
+- `ejercicio04_anadir_equipo.py` utiliza funciones para solicitar y validar
+  los datos, comprobar que el código no esté repetido y añadirlo con
+  `csv.DictWriter` en modo `a`.
+- `ejercicio05_validar_precios.py` utiliza funciones para probar la lectura
+  de precios válidos, vacíos y escritos como texto en
+  `datos/equipos_prueba.csv`.
+- `ejercicio06_buscar_equipo.py` utiliza funciones para buscar un código
+  solicitado y mostrar todos los datos del equipo si existe.
+- `ejercicio07_menu_inventario.py` organiza en funciones las operaciones de
+  listar, buscar, añadir y dar de baja equipos. Al añadir conserva las filas;
+  al dar de baja cambia el estado a `Baja` y reescribe el inventario para
+  guardar el cambio. Cada ejercicio se inicia desde su función `main()`.
 - `ejercicio01_usuarios_activos.py` crea `datos/usuarios.json` con cuatro
   usuarios ficticios y muestra solo los que están activos.
 - `ejercicio02_anadir_usuario.py` lee `datos/usuarios.json`, solicita un

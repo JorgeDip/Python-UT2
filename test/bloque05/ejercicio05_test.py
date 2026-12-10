@@ -1,7 +1,12 @@
+from contextlib import redirect_stdout
 import importlib.util
+import io
+import json
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
+
+import requests
 
 
 RAIZ_PROYECTO = Path(__file__).resolve().parent.parent.parent
@@ -59,3 +64,57 @@ with tempfile.TemporaryDirectory() as carpeta_temporal:
     modulo.guardar_usuarios(ruta_usuarios, usuarios)
     usuarios_guardados = modulo.cargar_usuarios(ruta_usuarios)
     assert usuarios_guardados == usuarios
+
+with tempfile.TemporaryDirectory() as carpeta_temporal:
+    ruta_respaldo = Path(carpeta_temporal) / "usuarios_remotos.json"
+    ruta_respaldo.write_text(
+        json.dumps(
+            [
+                {
+                    "name": "Usuario duplicado",
+                    "email": "API@example.test",
+                    "company": {"name": "Ventas"},
+                },
+                {
+                    "name": "Usuario local",
+                    "email": "local@example.test",
+                    "company": {"name": "Sistemas"},
+                },
+            ]
+        ),
+        encoding="utf-8",
+    )
+    usuarios_respaldo = [
+        {"correo": "api@example.test"},
+    ]
+    salida = io.StringIO()
+    with (
+        patch.object(modulo, "RUTA_REMOTOS", ruta_respaldo),
+        patch.object(modulo.requests, "get", side_effect=requests.ConnectionError),
+        redirect_stdout(salida),
+    ):
+        assert modulo.importar_api(usuarios_respaldo)
+    assert "no se pudo contactar con la api" in salida.getvalue().casefold()
+    assert "se usarán datos locales" in salida.getvalue().casefold()
+    assert len(usuarios_respaldo) == 2
+    assert usuarios_respaldo[1]["correo"] == "local@example.test"
+
+    ruta_respaldo.write_text("{", encoding="utf-8")
+    salida = io.StringIO()
+    with (
+        patch.object(modulo, "RUTA_REMOTOS", ruta_respaldo),
+        patch.object(modulo.requests, "get", side_effect=requests.ConnectionError),
+        redirect_stdout(salida),
+    ):
+        assert not modulo.importar_api([])
+    assert "archivo de respaldo contiene" in salida.getvalue().casefold()
+
+    ruta_respaldo.unlink()
+    salida = io.StringIO()
+    with (
+        patch.object(modulo, "RUTA_REMOTOS", ruta_respaldo),
+        patch.object(modulo.requests, "get", side_effect=requests.ConnectionError),
+        redirect_stdout(salida),
+    ):
+        assert not modulo.importar_api([])
+    assert "no se encontró el archivo de respaldo" in salida.getvalue().casefold()
